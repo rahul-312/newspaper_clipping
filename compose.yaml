@@ -1,0 +1,60 @@
+x-backend: &backend
+  build: ./backend
+  environment:
+    DATABASE_URL: postgresql+psycopg://press:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres/press
+    CELERY_BROKER_URL: amqp://press:${RABBIT_PASSWORD:?set RABBIT_PASSWORD}@rabbit:5672//
+    CLAMD_HOST: scanner
+  volumes:
+    - documents:/app/data
+  depends_on:
+    postgres:
+      condition: service_healthy
+    rabbit:
+      condition: service_healthy
+    scanner:
+      condition: service_started
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: press
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "press"]
+      interval: 5s
+      retries: 15
+  rabbit:
+    image: rabbitmq:4
+    hostname: rabbit
+    environment:
+      RABBITMQ_DEFAULT_USER: press
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD}
+    volumes:
+      - messages:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 20
+  scanner:
+    image: clamav/clamav:stable
+    volumes:
+      - signatures:/var/lib/clamav
+  api:
+    <<: *backend
+    ports:
+      - "127.0.0.1:8000:8000"
+  worker:
+    <<: *backend
+    command: ["celery","-A","processing:app","worker","-Q","security.validate,ocr.extract","--concurrency=1","--loglevel=INFO"]
+    mem_limit: 2g
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  db:
+  documents:
+  messages:
+  signatures:

@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f4ee;
+  color: #18362e;
+  font:
+    15px/1.5 Arial,
+    sans-serif;
+}
+header,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+header {
+  background: #143b32;
+  color: white;
+  padding: 16px 5%;
+}
+strong {
+  font: bold 30px Georgia;
+}
+header button,
+.row > div:first-child {
+  margin-right: auto;
+}
+header button {
+  margin: 0 0 0 auto;
+}
+main {
+  width: 90%;
+  max-width: 1460px;
+  margin: 36px auto;
+}
+h1,
+h2 {
+  font: normal 42px/1.15 Georgia;
+  margin: 6px 0 12px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 27px;
+}
+small {
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  color: #55766c;
+}
+p {
+  color: #51645c;
+  max-width: 510px;
+}
+button,
+input,
+select {
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  padding: 11px 16px;
+}
+button {
+  cursor: pointer;
+  background: #116852;
+  color: white;
+  font-weight: bold;
+}
+button:hover {
+  background: #204d42;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+form,
+article,
+section,
+aside {
+  background: white;
+  border: 1px solid #dedfd6;
+  border-radius: 14px;
+  padding: 24px;
+  margin-top: 18px;
+}
+article {
+  padding: 60px;
+  background: #e1ece1;
+  border-top: 5px solid #116852;
+}
+article h2 {
+  font-size: 36px;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #c5cfc9;
+  background: white;
+}
+.editor {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: start;
+  margin-top: 20px;
+}
+aside {
+  margin: 0;
+  min-width: 0;
+}
+nav {
+  max-height: 85vh;
+  overflow: auto;
+}
+nav button,
+.story,
+.crop button {
+  width: 100%;
+  padding: 7px;
+  background: transparent;
+  color: #174834;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+nav button.active,
+nav button:hover,
+.story:hover,
+.crop button:hover {
+  background: #c9e3d6;
+}
+.story {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.paper {
+  position: relative;
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: 0 2px 16px #20332a21;
+  user-select: none;
+}
+img {
+  width: 100%;
+  display: block;
+}
+.paper b {
+  position: absolute;
+  border: 2px solid #087252;
+  background: #08b38130;
+  color: white;
+  text-shadow: 0 0 4px #000;
+  pointer-events: none;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #dadfdc;
+}
+[role="alert"] {
+  color: #942e22;
+}
+@media (max-width: 850px) {
+  .editor {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    display: flex;
+  }
+  nav button {
+    max-width: 70px;
+  }
+  header span {
+    display: none;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  article {
+    padding: 24px;
+  }
+  h1 {
+    font-size: 32px;
+  }
+}
+.queue {
+  margin: 12px 0 24px;
+  padding: 18px;
+}
+.queue strong {
+  font-size: 24px;
+  margin-right: auto;
+}
+.queue .row,
+.crop .row,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.queue button,
+.actions button {
+  padding: 9px 12px;
+  text-transform: capitalize;
+  font-size: 14px;
+}
+.cards {
+  display: flex;
+  gap: 10px;
+  overflow: auto;
+  padding: 12px 0 2px;
+}
+.cards button {
+  min-width: 240px;
+  max-width: 240px;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  color: #18362e;
+  border: 2px solid #e1eae4;
+  text-transform: none;
+}
+.cards button.chosen {
+  background: #ecf6eb;
+  border-color: #116852;
+}
+.cards img {
+  width: 60px;
+  height: 70px;
+  object-fit: contain;
+}
+.cards span {
+  overflow-wrap: anywhere;
+  max-height: 84px;
+  overflow: hidden;
+}
+.cards small {
+  display: block;
+  letter-spacing: 0.3px;
+}
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+textarea {
+  font: normal 15px/1.5 Arial;
+  width: 100%;
+  border: 1px solid #c5cfc9;
+  padding: 8px;
+  border-radius: 6px;
+  resize: vertical;
+}
+.actions {
+  margin-bottom: 14px;
+}
+button.muted {
+  background: #e4ece7;
+  color: #18362e;
+}
+.bounds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+.bounds label {
+  font-size: 12px;
+}
+.bounds input {
+  padding: 5px 2px;
+}
+.crop button {
+  width: auto;
+  padding: 4px;
+}
+.crop {
+  margin: 18px 0;
+  border-top: 1px solid #dfe6dc;
+  padding-top: 14px;
+}
+[role="status"] {
+  font-size: 14px;
+  color: #116852;
+  margin-bottom: 10px;
+}
+@media (min-width: 1000px) {
+  .editor {
+    grid-template-columns: 100px minmax(0, 1fr) 360px;
+  }
+  .paper {
+    position: sticky;
+    top: 12px;
+  }
+}
